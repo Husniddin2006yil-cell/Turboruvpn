@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TurboNet VPN</title>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+color:white;
+text-align:center;
+}
+
+.container{
+padding:20px;
+}
+
+.card{
+background:#12182b;
+margin:15px;
+padding:20px;
+border-radius:15px;
+box-shadow:0 0 15px rgba(0,0,0,0.5);
+}
+
+button{
+background:linear-gradient(45deg,#ff416c,#ff4b2b);
+border:none;
+padding:12px 20px;
+border-radius:10px;
+color:white;
+font-size:16px;
+margin-top:10px;
+cursor:pointer;
+}
+
+button:hover{
+opacity:0.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🚀 TurboNet VPN</h1>
+<p>Выберите срок подписки</p>
+
+<div class="card">
+<h3>🥉 1 месяц — 75 ₽</h3>
+
+<button onclick="paySPB(75,'VPN 1 месяц')">
+💳 Оплатить через СБП
+</button>
+
+<button onclick="payStars(100)">
+⭐ Оплатить Stars
+</button>
+</div>
+
+<div class="card">
+<h3>🥈 3 месяца — 200 ₽</h3>
+
+<button onclick="paySPB(200,'VPN 3 месяца')">
+💳 Оплатить через СБП
+</button>
+
+<button onclick="payStars(250)">
+⭐ Оплатить Stars
+</button>
+</div>
+
+<div class="card">
+<h3>🥇 6 месяцев — 350 ₽</h3>
+
+<button onclick="paySPB(350,'VPN 6 месяцев')">
+💳 Оплатить через СБП
+</button>
+
+<button onclick="payStars(450)">
+⭐ Оплатить Stars
+</button>
+</div>
+
+<p>💰 После оплаты вы получите персональный ключ доступа 🔑</p>
+
+</div>
+
+<script>
+
+function paySPB(amount, comment){
+
+const url =
+`https://online.sberbank.ru/CSAFront/index.do?sum=${amount}&comment=${encodeURIComponent(comment)}`;
+
+window.open(url,'_blank');
+
+Telegram.WebApp.showAlert(
+`Вы выбрали ${comment} на сумму ${amount} ₽`
+);
+
+}
+
+
+function payStars(stars){
+
+Telegram.WebApp.showAlert(
+`Оплата ${stars} ⭐ будет доступна после подключения бота`
+);
+
+}
+
+</script>
+
+</body>
+</html>
